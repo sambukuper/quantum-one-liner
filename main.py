@@ -14,6 +14,11 @@ LINE = "I'm not indecisive. I'm in a superposition of every decision, and observ
 
 
 def main():
+    # Guard the gate: the entry is refused if the text ever leaves the
+    # 1-280 character window, so fail loudly here instead of shipping a
+    # line the scorer would reject.
+    if not 1 <= len(LINE) <= 280 or not LINE.strip():
+        raise SystemExit("entry line outside the 1-280 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)

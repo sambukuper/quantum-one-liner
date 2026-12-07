@@ -34,3 +34,9 @@ python3 main.py && wc -c /output/entry.txt && cat /output/entry.txt
 ```
 
 Expected: exit 0, 114 bytes, the line above, byte-identical on repeat runs.
+
+Verified 2026-12-07: two runs, same sha256
+`ab0202c0fcc6082199c7984733c08bce95e03f5efd1e48c2ad6eaffcd46c861d`,
+gate check (1-280 chars, non-blank) passes. A second commit added a
+length guard to `main.py` so the program refuses to write a line that
+would fail the gate instead of shipping it silently.
